@@ -131,25 +131,12 @@ body {
     white-space: pre-wrap;
 }
 
-.published-item img {
-    width: 100%;
-    max-width: 180px;
-    border-radius: 7px;
-    margin-bottom: 12px;
-}
-
 .top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
-}
-
-.section-note {
-    color: #aaa;
-    font-size: 13px;
-    line-height: 1.6;
 }
 
 @media(max-width:550px) {
@@ -177,13 +164,19 @@ body {
         <form id="loginForm">
 
             <label class="admin-label">Email Address</label>
-            <input class="admin-input" type="email"
-                   id="adminEmail" required
+
+            <input class="admin-input"
+                   type="email"
+                   id="adminEmail"
+                   required
                    placeholder="Enter your email">
 
             <label class="admin-label">Password</label>
-            <input class="admin-input" type="password"
-                   id="adminPassword" required
+
+            <input class="admin-input"
+                   type="password"
+                   id="adminPassword"
+                   required
                    placeholder="Enter your password">
 
             <button class="admin-button" type="submit">
@@ -204,15 +197,17 @@ body {
         <div class="admin-box">
 
             <div class="top-bar">
+
                 <h2>Admin Dashboard</h2>
 
                 <button class="admin-button logout-button"
                         id="logoutButton">
                     Logout
                 </button>
+
             </div>
 
-            <p>Welcome to Muzamil Writer Publishing Dashboard.</p>
+            <p>Welcome to Muzamil Writer Poetry Dashboard.</p>
 
         </div>
 
@@ -226,14 +221,16 @@ body {
             <form id="poetryForm">
 
                 <label class="admin-label">Poetry Title</label>
-                <input class="admin-input" id="poetryTitle"
-                       type="text" required
+
+                <input class="admin-input"
+                       id="poetryTitle"
+                       type="text"
+                       required
                        placeholder="Enter poetry title">
 
                 <label class="admin-label">Category</label>
 
-                <select class="admin-select"
-                        id="poetryCategory">
+                <select class="admin-select" id="poetryCategory">
 
                     <option value="Urdu">Urdu Poetry</option>
                     <option value="Love">Love Poetry</option>
@@ -251,7 +248,8 @@ body {
 
                 <label class="admin-label">
                     <input type="checkbox"
-                           id="poetryPublished" checked>
+                           id="poetryPublished"
+                           checked>
                     Publish immediately
                 </label>
 
@@ -276,149 +274,6 @@ body {
 
             <div id="publishedPoetry">
                 Loading poetry...
-            </div>
-
-        </div>
-
-
-        <!-- CREATE NOVEL -->
-
-        <div class="admin-box">
-
-            <h2>📖 Create New Novel</h2>
-
-            <form id="novelForm">
-
-                <label class="admin-label">Novel Title</label>
-
-                <input class="admin-input"
-                       id="novelTitle"
-                       type="text"
-                       required
-                       placeholder="Enter novel name">
-
-                <label class="admin-label">Novel Cover Image URL (Optional)</label>
-
-                <input class="admin-input"
-                       id="novelCover"
-                       type="url"
-                       placeholder="Paste image URL">
-
-                <label class="admin-label">Novel Description</label>
-
-                <textarea class="admin-textarea"
-                          id="novelDescription"
-                          required
-                          placeholder="Write novel description..."></textarea>
-
-                <label class="admin-label">
-                    <input type="checkbox"
-                           id="novelPublished" checked>
-                    Publish Novel
-                </label>
-
-                <br><br>
-
-                <button class="admin-button" type="submit">
-                    Create Novel
-                </button>
-
-            </form>
-
-            <p id="novelMessage" class="admin-message"></p>
-
-        </div>
-
-
-        <!-- ADD CHAPTER -->
-
-        <div class="admin-box">
-
-            <h2>📝 Add New Chapter</h2>
-
-            <form id="chapterForm">
-
-                <label class="admin-label">Select Novel</label>
-
-                <select class="admin-select"
-                        id="chapterNovel"
-                        required>
-
-                    <option value="">Select a novel</option>
-                    <option value="">Love</option>
-                    
-                </select>
-
-                <label class="admin-label">Chapter Number</label>
-
-                <input class="admin-input"
-                       id="chapterNumber"
-                       type="number"
-                       min="1"
-                       required
-                       placeholder="Example: 1">
-
-                <label class="admin-label">Chapter Title</label>
-
-                <input class="admin-input"
-                       id="chapterTitle"
-                       type="text"
-                       required
-                       placeholder="Example: Woh Ajnabi Larki">
-
-                <label class="admin-label">Chapter Content</label>
-
-                <textarea class="admin-textarea"
-                          id="chapterContent"
-                          required
-                          placeholder="Write your complete chapter here..."></textarea>
-
-                <label class="admin-label">
-                    <input type="checkbox"
-                           id="chapterPublished" checked>
-                    Publish Chapter Immediately
-                </label>
-
-                <br><br>
-
-                <button class="admin-button" type="submit">
-                    Publish Chapter
-                </button>
-
-            </form>
-
-            <p id="chapterMessage" class="admin-message"></p>
-
-        </div>
-
-
-        <!-- NOVEL LIST -->
-
-        <div class="admin-box">
-
-            <h2>📚 Manage Published Novels</h2>
-
-            <div id="publishedNovels">
-                Loading novels...
-            </div>
-
-        </div>
-
-
-        <!-- CHAPTER LIST -->
-
-        <div class="admin-box">
-
-            <h2>📑 Manage Chapters</h2>
-
-            <label class="admin-label">Select Novel</label>
-
-            <select class="admin-select" id="manageNovel">
-                <option value="">Select a novel</option>
-            </select>
-
-            <div id="publishedChapters">
-                Select a novel to view its chapters.
             </div>
 
         </div>
@@ -463,19 +318,28 @@ import {
 /* FIREBASE CONFIG */
 
 const firebaseConfig = {
+
     apiKey: "AIzaSyCjNYTmTIexh4IB6e-paJzanPxo2Xr_KYE",
+
     authDomain: "mubeen-writer-e6676.firebaseapp.com",
+
     projectId: "mubeen-writer-e6676",
+
     storageBucket: "mubeen-writer-e6676.firebasestorage.app",
+
     messagingSenderId: "314969263716",
+
     appId: "1:314969263716:web:7fdab51c0bebe4cc009971"
+
 };
 
 
-/* INITIALIZE */
+/* INITIALIZE FIREBASE */
 
 const app = initializeApp(firebaseConfig);
+
 const auth = getAuth(app);
+
 const db = getFirestore(app);
 
 
@@ -484,35 +348,24 @@ const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 
 const loginSection = $("loginSection");
+
 const dashboardSection = $("dashboardSection");
 
 const poetryMessage = $("poetryMessage");
-const novelMessage = $("novelMessage");
-const chapterMessage = $("chapterMessage");
 
 
-/* HELPERS */
+/* HELPER */
 
 function showMessage(element, message) {
+
     element.textContent = message;
-}
 
-function safeImageURL(value) {
-    if (!value) return "";
-
-    try {
-        const url = new URL(value);
-
-        if (url.protocol === "https:" || url.protocol === "http:") {
-            return url.href;
-        }
-    } catch (error) {}
-
-    return "";
 }
 
 function makeElement(tag, text, className) {
+
     const element = document.createElement(tag);
+
     element.textContent = text || "";
 
     if (className) {
@@ -520,14 +373,7 @@ function makeElement(tag, text, className) {
     }
 
     return element;
-}
 
-function sortByCreatedAt(items) {
-    return items.sort((a, b) => {
-        const timeA = a.createdAt?.seconds || 0;
-        const timeB = b.createdAt?.seconds || 0;
-        return timeB - timeA;
-    });
 }
 
 
@@ -538,15 +384,28 @@ $("loginForm").addEventListener("submit", async event => {
     event.preventDefault();
 
     const email = $("adminEmail").value.trim();
+
     const password = $("adminPassword").value;
 
     showMessage($("loginMessage"), "Logging in...");
 
     try {
-        await signInWithEmailAndPassword(auth, email, password);
+
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
         showMessage($("loginMessage"), "");
+
     } catch (error) {
-        showMessage($("loginMessage"), "Login failed: " + error.message);
+
+        showMessage(
+            $("loginMessage"),
+            "Login failed: " + error.message
+        );
+
     }
 
 });
@@ -559,14 +418,15 @@ onAuthStateChanged(auth, user => {
     if (user) {
 
         loginSection.classList.add("hidden");
+
         dashboardSection.classList.remove("hidden");
 
         loadPoetry();
-        loadNovels();
 
     } else {
 
         loginSection.classList.remove("hidden");
+
         dashboardSection.classList.add("hidden");
 
     }
@@ -583,8 +443,11 @@ $("poetryForm").addEventListener("submit", async event => {
     if (!auth.currentUser) return;
 
     const title = $("poetryTitle").value.trim();
+
     const category = $("poetryCategory").value;
+
     const content = $("poetryContent").value.trim();
+
     const published = $("poetryPublished").checked;
 
     if (!title || !content) return;
@@ -594,23 +457,39 @@ $("poetryForm").addEventListener("submit", async event => {
     try {
 
         await addDoc(collection(db, "poems"), {
+
             title,
+
             category,
+
             content,
+
             published,
+
             author: "Muzamil Writer",
+
             createdAt: serverTimestamp()
+
         });
 
         $("poetryForm").reset();
+
         $("poetryPublished").checked = true;
 
-        showMessage(poetryMessage, "Poetry published successfully!");
+        showMessage(
+            poetryMessage,
+            "Poetry published successfully!"
+        );
 
         loadPoetry();
 
     } catch (error) {
-        showMessage(poetryMessage, "Error: " + error.message);
+
+        showMessage(
+            poetryMessage,
+            "Error: " + error.message
+        );
+
     }
 
 });
@@ -621,410 +500,122 @@ $("poetryForm").addEventListener("submit", async event => {
 async function loadPoetry() {
 
     const container = $("publishedPoetry");
-    container.textContent = "Loading...";
+
+    container.textContent = "Loading poetry...";
 
     try {
 
-        const snapshot = await getDocs(collection(db, "poems"));
-
-        const items = sortByCreatedAt(
-            snapshot.docs.map(item => ({
-                id: item.id,
-                ...item.data()
-            }))
+        const snapshot = await getDocs(
+            collection(db, "poems")
         );
+
+        const items = snapshot.docs.map(item => ({
+
+            id: item.id,
+
+            ...item.data()
+
+        }));
+
+        items.sort((a, b) => {
+
+            const timeA = a.createdAt?.seconds || 0;
+
+            const timeB = b.createdAt?.seconds || 0;
+
+            return timeB - timeA;
+
+        });
 
         container.replaceChildren();
 
         if (!items.length) {
+
             container.textContent = "No poetry added yet.";
+
             return;
+
         }
 
         items.forEach(data => {
 
-            const card = makeElement("div", "", "published-item");
-
-            card.append(
-                makeElement("h3", data.title || "Untitled"),
-                makeElement("p", "Category: " + (data.category || "")),
-                makeElement("p", data.content || ""),
-                makeElement("p", "Author: " + (data.author || "Muzamil Writer")),
-                makeElement("p", data.published ? "Published" : "Draft")
+            const card = makeElement(
+                "div",
+                "",
+                "published-item"
             );
 
-            const button = makeElement("button", "Delete", "delete-button");
+            card.append(
+
+                makeElement(
+                    "h3",
+                    data.title || "Untitled"
+                ),
+
+                makeElement(
+                    "p",
+                    "Category: " + (data.category || "")
+                ),
+
+                makeElement(
+                    "p",
+                    data.content || ""
+                ),
+
+                makeElement(
+                    "p",
+                    "Author: " + (data.author || "Muzamil Writer")
+                ),
+
+                makeElement(
+                    "p",
+                    data.published ? "Published" : "Draft"
+                )
+
+            );
+
+            const button = makeElement(
+                "button",
+                "Delete",
+                "delete-button"
+            );
 
             button.addEventListener("click", async () => {
 
                 if (!confirm("Delete this poetry?")) return;
 
                 try {
-                    await deleteDoc(doc(db, "poems", data.id));
+
+                    await deleteDoc(
+                        doc(db, "poems", data.id)
+                    );
+
                     loadPoetry();
+
                 } catch (error) {
-                    alert("Delete failed: " + error.message);
+
+                    alert(
+                        "Delete failed: " + error.message
+                    );
+
                 }
 
             });
 
             card.append(button);
+
             container.append(card);
 
         });
 
     } catch (error) {
-        container.textContent = "Could not load poetry: " + error.message;
+
+        container.textContent =
+            "Could not load poetry: " + error.message;
+
     }
 
 }
-
-
-/* CREATE NOVEL */
-
-$("novelForm").addEventListener("submit", async event => {
-
-    event.preventDefault();
-
-    if (!auth.currentUser) return;
-
-    const title = $("novelTitle").value.trim();
-    const cover = safeImageURL($("novelCover").value.trim());
-    const description = $("novelDescription").value.trim();
-    const published = $("novelPublished").checked;
-
-    if (!title || !description) return;
-
-    if ($("novelCover").value.trim() && !cover) {
-        showMessage(novelMessage, "Please enter a valid HTTP or HTTPS image URL.");
-        return;
-    }
-
-    showMessage(novelMessage, "Creating novel...");
-
-    try {
-
-        const novelRef = await addDoc(collection(db, "novels"), {
-
-            title,
-            cover,
-            description,
-            published,
-            author: "Muzamil Writer",
-            createdAt: serverTimestamp()
-
-        });
-
-        $("novelForm").reset();
-        $("novelPublished").checked = true;
-
-        showMessage(novelMessage, "Novel created successfully!");
-
-        await loadNovels();
-
-        $("chapterNovel").value = novelRef.id;
-        $("manageNovel").value = novelRef.id;
-
-        await loadChapters(novelRef.id);
-
-    } catch (error) {
-        showMessage(novelMessage, "Error: " + error.message);
-    }
-
-});
-
-
-/* LOAD NOVELS */
-
-async function loadNovels() {
-
-    const container = $("publishedNovels");
-
-    container.textContent = "Loading novels...";
-
-    try {
-
-        const snapshot = await getDocs(collection(db, "novels"));
-
-        const novels = sortByCreatedAt(
-            snapshot.docs.map(item => ({
-                id: item.id,
-                ...item.data()
-            }))
-        );
-
-        $("chapterNovel").replaceChildren(
-            new Option("Select a novel", "")
-        );
-
-        $("manageNovel").replaceChildren(
-            new Option("Select a novel", "")
-        );
-
-        container.replaceChildren();
-
-        novels.forEach(novel => {
-
-            $("chapterNovel").add(
-                new Option(novel.title || "Untitled", novel.id)
-            );
-
-            $("manageNovel").add(
-                new Option(novel.title || "Untitled", novel.id)
-            );
-
-            const card = makeElement("div", "", "published-item");
-
-            const heading = makeElement("h3", novel.title || "Untitled");
-
-            card.append(heading);
-
-            const imageURL = safeImageURL(novel.cover);
-
-            if (imageURL) {
-
-                const image = document.createElement("img");
-                image.src = imageURL;
-                image.alt = novel.title || "Novel Cover";
-                image.loading = "lazy";
-                card.append(image);
-
-            }
-
-            card.append(
-                makeElement("p", novel.description || ""),
-                makeElement("p", "Author: " + (novel.author || "Muzamil Writer")),
-                makeElement("p", novel.published ? "Published" : "Draft")
-            );
-
-            const chapterButton = makeElement(
-                "button", "View Chapters", "admin-button"
-            );
-
-            chapterButton.addEventListener("click", async () => {
-
-                $("manageNovel").value = novel.id;
-                $("chapterNovel").value = novel.id;
-
-                await loadChapters(novel.id);
-
-                $("publishedChapters").scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-
-            });
-
-            const deleteButton = makeElement(
-                "button", "Delete Novel", "delete-button"
-            );
-
-            deleteButton.addEventListener("click", async () => {
-
-                if (!confirm(
-                    "Delete this novel and ALL its chapters? This cannot be undone."
-                )) return;
-
-                try {
-
-                    const chaptersSnapshot = await getDocs(
-                        collection(db, "chapters")
-                    );
-
-                    const relatedChapters = chaptersSnapshot.docs.filter(
-                        chapter => chapter.data().novelId === novel.id
-                    );
-
-                    await Promise.all(
-                        relatedChapters.map(chapter =>
-                            deleteDoc(doc(db, "chapters", chapter.id))
-                        )
-                    );
-
-                    await deleteDoc(doc(db, "novels", novel.id));
-
-                    alert("Novel and its chapters deleted.");
-
-                    $("publishedChapters").textContent =
-                        "Select a novel to view its chapters.";
-
-                    loadNovels();
-
-                } catch (error) {
-                    alert("Delete failed: " + error.message);
-                }
-
-            });
-
-            card.append(chapterButton, deleteButton);
-            container.append(card);
-
-        });
-
-        if (!novels.length) {
-            container.textContent = "No novels created yet.";
-        }
-
-    } catch (error) {
-        container.textContent = "Could not load novels: " + error.message;
-    }
-
-}
-
-
-/* ADD CHAPTER */
-
-$("chapterForm").addEventListener("submit", async event => {
-
-    event.preventDefault();
-
-    if (!auth.currentUser) return;
-
-    const novelId = $("chapterNovel").value;
-    const chapterNumber = Number($("chapterNumber").value);
-    const title = $("chapterTitle").value.trim();
-    const content = $("chapterContent").value.trim();
-    const published = $("chapterPublished").checked;
-
-    if (!novelId || !chapterNumber || chapterNumber < 1 ||
-        !title || !content) {
-
-        showMessage(chapterMessage, "Please complete all chapter fields.");
-        return;
-
-    }
-
-    showMessage(chapterMessage, "Publishing chapter...");
-
-    try {
-
-        const novelSnapshot = await getDocs(collection(db, "novels"));
-
-        const selectedNovel = novelSnapshot.docs.find(
-            item => item.id === novelId
-        );
-
-        if (!selectedNovel) {
-            showMessage(chapterMessage, "Selected novel was not found.");
-            return;
-        }
-
-        await addDoc(collection(db, "chapters"), {
-
-            novelId,
-            novelTitle: selectedNovel.data().title,
-            chapterNumber,
-            title,
-            content,
-            published,
-            author: "Muzamil Writer",
-            createdAt: serverTimestamp()
-
-        });
-
-        $("chapterForm").reset();
-        $("chapterPublished").checked = true;
-
-        $("chapterNovel").value = novelId;
-
-        showMessage(chapterMessage, "Chapter published successfully!");
-
-        $("manageNovel").value = novelId;
-
-        await loadChapters(novelId);
-
-    } catch (error) {
-        showMessage(chapterMessage, "Error: " + error.message);
-    }
-
-});
-
-
-/* LOAD CHAPTERS */
-
-async function loadChapters(novelId) {
-
-    const container = $("publishedChapters");
-
-    if (!novelId) {
-        container.textContent = "Select a novel to view its chapters.";
-        return;
-    }
-
-    container.textContent = "Loading chapters...";
-
-    try {
-
-        const snapshot = await getDocs(collection(db, "chapters"));
-
-        const chapters = snapshot.docs
-            .map(item => ({
-                id: item.id,
-                ...item.data()
-            }))
-            .filter(item => item.novelId === novelId)
-            .sort((a, b) => {
-                return (a.chapterNumber || 0) - (b.chapterNumber || 0);
-            });
-
-        container.replaceChildren();
-
-        if (!chapters.length) {
-            container.textContent = "No chapters added to this novel yet.";
-            return;
-        }
-
-        chapters.forEach(chapter => {
-
-            const card = makeElement("div", "", "published-item");
-
-            card.append(
-                makeElement(
-                    "h3",
-                    "Chapter " + chapter.chapterNumber + ": " +
-                    (chapter.title || "Untitled")
-                ),
-                makeElement("p", chapter.content || ""),
-                makeElement("p", chapter.published ? "Published" : "Draft")
-            );
-
-            const deleteButton = makeElement(
-                "button", "Delete Chapter", "delete-button"
-            );
-
-            deleteButton.addEventListener("click", async () => {
-
-                if (!confirm("Delete this chapter?")) return;
-
-                try {
-
-                    await deleteDoc(doc(db, "chapters", chapter.id));
-
-                    await loadChapters(novelId);
-
-                } catch (error) {
-                    alert("Delete failed: " + error.message);
-                }
-
-            });
-
-            card.append(deleteButton);
-            container.append(card);
-
-        });
-
-    } catch (error) {
-        container.textContent = "Could not load chapters: " + error.message;
-    }
-
-}
-
-
-/* SELECT NOVEL TO MANAGE CHAPTERS */
-
-$("manageNovel").addEventListener("change", event => {
-    loadChapters(event.target.value);
-});
 
 
 /* LOGOUT */
@@ -1032,9 +623,13 @@ $("manageNovel").addEventListener("change", event => {
 $("logoutButton").addEventListener("click", async () => {
 
     try {
+
         await signOut(auth);
+
     } catch (error) {
+
         alert("Logout failed: " + error.message);
+
     }
 
 });
